@@ -13,7 +13,7 @@ public class WishlistTest extends BaseTest {
     @Link(name = "TC-SRCH-005", url = "https://github.com/Levytskyi/ispot-automation-framework/blob/main/docs/test-cases/search.md#tc-srch-005")
     @Feature("Search Page")
     @Description("Verify that the Wishlist counter can be increased by 1")
-    @Severity(SeverityLevel.CRITICAL)
+    @Severity(SeverityLevel.TRIVIAL)
     public void verifyWishlistCountCanIncrease() {
         String productToSearch = "Apple Watch";
         int productIndex = 3;

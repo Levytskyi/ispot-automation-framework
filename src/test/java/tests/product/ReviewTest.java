@@ -38,7 +38,7 @@ public class ReviewTest extends BaseTest {
 
         Assert.assertTrue(
                 productDetailPage.isReviewNameFieldErrorStyleDisplayed(),
-                "Error style should be displayed for name shorten than 3 characters"
+                "Error style should be displayed for name shorter than 3 characters"
         );
 
         productDetailPage.setValueReviewNameField(longName);
