@@ -104,7 +104,9 @@ public class ProductSearchPage {
 
     @Step("Get the Quick view pop-up title text")
     public String getQuickViewTitle() {
-        return quickViewTitle.getText();
+        return quickViewTitle
+                .shouldBe(visible)
+                .getText();
     }
 
     @Step("Get the Quantity of visible products")

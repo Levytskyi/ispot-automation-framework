@@ -61,7 +61,9 @@ public class ProductDetailPage {
 
     @Step("Get the Product name from the Cart")
     public String getProductNameFromCart() {
-        return cartProductName.getText();
+        return cartProductName
+                .shouldBe(visible)
+                .getText();
     }
 
     @Step("Add the Product to the Cart")
