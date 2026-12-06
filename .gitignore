@@ -14,5 +14,5 @@ test-output/
 
 .DS_Store
 
-allure-resalts/
+allure-results/
 .allure/
