@@ -7,7 +7,7 @@ import org.testng.annotations.Test;
 import pages.HomePage;
 import pages.RegistrationPage;
 
-import static pages.RegistrationPage.Selector.PASSWORD;
+import static pages.RegistrationPage.Field.PASSWORD;
 
 public class PasswordGeneratorTest extends BaseTest {
 

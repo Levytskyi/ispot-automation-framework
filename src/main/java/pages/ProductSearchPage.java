@@ -1,5 +1,7 @@
 package pages;
 
+import com.codeborne.selenide.ElementsCollection;
+import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
 import java.util.List;
@@ -9,27 +11,15 @@ import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 
 public class ProductSearchPage {
-    private enum Selector {
-        PRODUCT_CARD("div.product-layout"),
-        PRODUCT_NAME("div.rm-module-title>a"),
-        PRODUCT_PRICE("span.rm-module-price"),
-        SORT("#input-sort"),
-        ADD_TO_WISHLIST("button.wishlist"),
-        WISHLIST_COUNTER("span.oct-fixed-bar-wishlist-quantity"),
-        QUICK_VIEW("button.popup-view"),
-        QUICK_VIEW_TITLE("#rm-quickview"),
-        LOAD_MORE("button.oct-load-more-button");
-
-        private final String selector;
-
-        Selector(String selector) {
-            this.selector = selector;
-        }
-
-        public String getSelector() {
-            return selector;
-        }
-    }
+    private final ElementsCollection productCard = $$("div.product-layout");
+    private final ElementsCollection productName = $$("div.rm-module-title>a");
+    private final ElementsCollection productPrice = $$("span.rm-module-price");
+    private final SelenideElement sort = $("#input-sort");
+    private final ElementsCollection addToWishlist = $$("button.wishlist");
+    private final SelenideElement wishlistCounter = $("span.oct-fixed-bar-wishlist-quantity");
+    private final ElementsCollection quickView = $$("button.popup-view");
+    private final SelenideElement quickViewTitle = $("#rm-quickview");
+    private final SelenideElement loadMoreBtn = $("button.oct-load-more-button");
 
     public enum SortingOption {
         CHEAPER_FIRST("Бюджетні спочатку"),
@@ -50,14 +40,14 @@ public class ProductSearchPage {
 
     @Step("Get Product names list")
     public List<String> getProductNamesList() {
-        return $$(Selector.PRODUCT_NAME.getSelector())
+        return productName
                 .shouldHave(sizeGreaterThan(0))
                 .texts();
     }
 
     @Step("Get the name text of product {productIndex}")
     public String getProductName(int productIndex) {
-        return $$(Selector.PRODUCT_NAME.getSelector())
+        return productName
                 .shouldHave(sizeGreaterThan(productIndex - 1))
                 .get(productIndex - 1)
                 .getText();
@@ -65,7 +55,7 @@ public class ProductSearchPage {
 
     @Step("Get Product prices list")
     public List<Integer> getProductsPrices() {
-        return $$(Selector.PRODUCT_PRICE.getSelector())
+        return productPrice
                 .shouldHave(sizeGreaterThan(0))
                 .texts()
                 .stream()
@@ -76,14 +66,14 @@ public class ProductSearchPage {
 
     @Step("Select {option} sorting option")
     public void selectSortOption(SortingOption option) {
-        $(Selector.SORT.getSelector())
+        sort
                 .shouldBe(clickable)
                 .selectOption(option.getSortingOption());
     }
 
     @Step("Add product {productIndex} to the Wishlist")
     public void addProductToWishlist(int productIndex) {
-        $$(Selector.ADD_TO_WISHLIST.getSelector())
+        addToWishlist
                 .shouldHave(sizeGreaterThan(productIndex - 1))
                 .get(productIndex - 1)
                 .hover()
@@ -92,7 +82,7 @@ public class ProductSearchPage {
 
     @Step("Get the Wishlist counter value")
     public int getWishlistCounterValue() {
-        return $(Selector.WISHLIST_COUNTER.getSelector())
+        return wishlistCounter
                 .shouldBe(visible)
                 .getText()
                 .transform(e -> Integer.parseInt(e));
@@ -100,7 +90,7 @@ public class ProductSearchPage {
 
     @Step("Get the updated Wishlist counter value")
     public int getWishlistCounterValue(int previousValue) {
-        return $(Selector.WISHLIST_COUNTER.getSelector())
+        return wishlistCounter
                 .shouldNotHave(exactText(String.valueOf(previousValue)))
                 .getText()
                 .transform(e -> Integer.parseInt(e));
@@ -108,7 +98,7 @@ public class ProductSearchPage {
 
     @Step("Open the Quick view pop-up for product {productIndex}")
     public void openSelectedProductQuickView(int productIndex) {
-        $$(Selector.QUICK_VIEW.getSelector())
+        quickView
                 .shouldHave(sizeGreaterThan(productIndex - 1))
                 .get(productIndex - 1)
                 .hover()
@@ -117,28 +107,28 @@ public class ProductSearchPage {
 
     @Step("Get the Quick view pop-up title text")
     public String getQuickViewTitle() {
-        return $(Selector.QUICK_VIEW_TITLE.getSelector())
+        return quickViewTitle
                 .should(visible)
                 .getText();
     }
 
     @Step("Get the Quantity of visible products")
     public int getVisibleProductQuantity() {
-        return $$(Selector.PRODUCT_CARD.getSelector())
+        return productCard
                 .shouldHave(sizeGreaterThan(0))
                 .size();
     }
 
     @Step("Get the updated Quantity of visible products")
     public int getVisibleProductQuantity(int previousQuantity) {
-        return $$(Selector.PRODUCT_CARD.getSelector())
+        return productCard
                 .shouldHave(sizeGreaterThan(previousQuantity))
                 .size();
     }
 
     @Step("Click the Load more products button")
     public void loadMoreProducts() {
-        $(Selector.LOAD_MORE.getSelector())
+        loadMoreBtn
                 .shouldBe(visible)
                 .scrollIntoCenter()
                 .shouldBe(clickable)
@@ -147,7 +137,7 @@ public class ProductSearchPage {
 
     @Step("Open the Product detail page for product {productIndex}")
     public void openSelectedProductDetailPage(int productIndex) {
-        $$(Selector.PRODUCT_NAME.getSelector())
+        productName
                 .shouldHave(sizeGreaterThan(productIndex - 1))
                 .get(productIndex - 1)
                 .scrollIntoCenter()

@@ -7,8 +7,6 @@ import org.testng.annotations.Test;
 import pages.HomePage;
 import pages.RegistrationPage;
 
-import static pages.RegistrationPage.Selector.PASSWORD;
-
 public class ShowPasswordButtonTest extends BaseTest {
 
     @Test
@@ -27,7 +25,7 @@ public class ShowPasswordButtonTest extends BaseTest {
         homePage.clickRegPage();
 
         RegistrationPage registrationPage = new RegistrationPage();
-        String actualTypeBeforeClick = registrationPage.getElementAttributeValue(PASSWORD, attribute);
+        String actualTypeBeforeClick = registrationPage.getPasswordFieldAttribute(attribute);
 
         Assert.assertEquals(
                 actualTypeBeforeClick,
@@ -36,7 +34,7 @@ public class ShowPasswordButtonTest extends BaseTest {
         );
 
         registrationPage.clickShowPassword();
-        String actualTypeAfterClick = registrationPage.getElementAttributeValue(PASSWORD, attribute);
+        String actualTypeAfterClick = registrationPage.getPasswordFieldAttribute(attribute);
 
         Assert.assertEquals(
                 actualTypeAfterClick,

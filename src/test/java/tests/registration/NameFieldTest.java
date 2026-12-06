@@ -7,7 +7,7 @@ import org.testng.annotations.Test;
 import pages.HomePage;
 import pages.RegistrationPage;
 
-import static pages.RegistrationPage.Selector.*;
+import static pages.RegistrationPage.Field.*;
 
 public class NameFieldTest extends BaseTest {
 

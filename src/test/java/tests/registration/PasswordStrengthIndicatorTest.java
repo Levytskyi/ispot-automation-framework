@@ -7,7 +7,7 @@ import org.testng.annotations.Test;
 import pages.HomePage;
 import pages.RegistrationPage;
 
-import static pages.RegistrationPage.Selector.*;
+import static pages.RegistrationPage.Field.*;
 
 public class PasswordStrengthIndicatorTest extends BaseTest {
 
@@ -36,8 +36,8 @@ public class PasswordStrengthIndicatorTest extends BaseTest {
 
         registrationPage.setFieldValue(PASSWORD, weakPassword);
 
-        Assert.assertTrue(registrationPage.getElementAttributeValue(
-                                PASSWORD_STRENGTH_INDICATOR, attributeToFind)
+        Assert.assertTrue(registrationPage
+                        .getPasswordStrengthIndicatorAttribute(attributeToFind)
                         .contains(weakPasswordColor),
                 "The password indicator didn't turn red");
 
@@ -45,7 +45,7 @@ public class PasswordStrengthIndicatorTest extends BaseTest {
 
         Assert.assertTrue(
                 registrationPage
-                        .getElementAttributeValue(PASSWORD_STRENGTH_INDICATOR, attributeToFind)
+                        .getPasswordStrengthIndicatorAttribute(attributeToFind)
                         .contains(mediumPasswordColor),
                 "The password indicator didn't turn orange");
 
@@ -53,7 +53,7 @@ public class PasswordStrengthIndicatorTest extends BaseTest {
 
         Assert.assertTrue(
                 registrationPage
-                        .getElementAttributeValue(PASSWORD_STRENGTH_INDICATOR, attributeToFind)
+                        .getPasswordStrengthIndicatorAttribute(attributeToFind)
                         .contains(strongPasswordColor),
                 "The password indicator didn't turn green");
     }
