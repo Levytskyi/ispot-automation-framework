@@ -12,7 +12,7 @@ import static pages.RegistrationPage.Field.*;
 public class PasswordStrengthIndicatorTest extends BaseTest {
 
     @Test
-    @Link(name = "TC-REG-003", url = "https://github.com/Levytskyi/ispot-automation-framework/blob/main/docs/test-cases/product.md#tc-reg-003")
+    @Link(name = "TC-REG-003", url = "https://github.com/Levytskyi/ispot-automation-framework/blob/main/docs/test-cases/registration.md#tc-reg-003")
     @Feature("Registration Page")
     @Description("Verify that the password strength indicator changes according to the password complexity")
     @Severity(SeverityLevel.MINOR)

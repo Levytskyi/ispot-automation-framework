@@ -36,16 +36,12 @@ public class RegistrationPage {
 
     @Step("Click the Generate password button")
     public void clickGeneratePassword() {
-        passwordGeneratorBtn
-                .shouldBe(clickable)
-                .click();
+        passwordGeneratorBtn.click();
     }
 
     @Step("Click the Show password button")
     public void clickShowPassword() {
-        showPasswordBtn
-                .shouldBe(clickable)
-                .click();
+        showPasswordBtn.click();
     }
 
     @Step("Get the {field} field value")
@@ -64,44 +60,32 @@ public class RegistrationPage {
 
     @Step("Enter {value} into the {field} field")
     public void setFieldValue(Field field, String value) {
-        $(field.getSelector())
-                .shouldBe(visible)
-                .setValue(value);
+        $(field.getSelector()).setValue(value);
     }
 
     @Step("Click the Submit form button")
     public void clickSubmit() {
-        submitBtn
-                .shouldBe(clickable)
-                .click();
+        submitBtn.click();
     }
 
-    @Step("Get the {selector} field {attribute} attribute value")
+    @Step("Get the Password strength indicator {attribute} attribute value")
     public String getPasswordStrengthIndicatorAttribute(String attribute) {
-        return passwordStrengthIndicator
-                .shouldBe(visible)
-                .getAttribute(attribute);
+        return passwordStrengthIndicator.getAttribute(attribute);
     }
 
-    @Step("Get the {selector} field {attribute} attribute value")
+    @Step("Get the Password field {attribute} attribute value")
     public String getPasswordFieldAttribute(String attribute) {
-        return $(Field.PASSWORD.getSelector())
-                .shouldBe(visible)
-                .getAttribute(attribute);
+        return $(Field.PASSWORD.getSelector()).getAttribute(attribute);
     }
 
     @Step("Check that the {field} field error style is visible")
     public boolean isFieldErrorStyleDisplayed(Field field) {
-        return $(field.getSelector())
-                .shouldBe(visible)
-                .has(cssClass("error_style"), Duration.ofSeconds(4));
+        return $(field.getSelector()).has(cssClass("error_style"), Duration.ofSeconds(4));
     }
 
     @Step("Check that the Registration agreement checkbox is checked")
     public boolean isRegisterAgreementSelected() {
-        return agreementCheckbox
-                .shouldBe(visible)
-                .isSelected();
+        return agreementCheckbox.isSelected();
     }
 
     @Step("Check that the updated Registration agreement checkbox is checked")
@@ -119,8 +103,6 @@ public class RegistrationPage {
 
     @Step("Select the Registration agreement checkbox")
     public void clickRegisterAgreement() {
-        agreementCheckboxBtn
-                .shouldBe(exist)
-                .click();
+        agreementCheckboxBtn.click();
     }
 }

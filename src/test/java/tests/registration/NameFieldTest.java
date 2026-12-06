@@ -12,7 +12,7 @@ import static pages.RegistrationPage.Field.*;
 public class NameFieldTest extends BaseTest {
 
     @Test
-    @Link(name = "TC-REG-001", url = "https://github.com/Levytskyi/ispot-automation-framework/blob/main/docs/test-cases/product.md#tc-reg-001")
+    @Link(name = "TC-REG-001", url = "https://github.com/Levytskyi/ispot-automation-framework/blob/main/docs/test-cases/registration.md#tc-reg-001")
     @Feature("Registration Page")
     @Description("Verify that the Name field displays an error style when submitted empty")
     @Severity(SeverityLevel.NORMAL)

@@ -11,13 +11,13 @@ import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 
 public class ProductSearchPage {
-    private final ElementsCollection productCard = $$("div.product-layout");
-    private final ElementsCollection productName = $$("div.rm-module-title>a");
-    private final ElementsCollection productPrice = $$("span.rm-module-price");
+    private final ElementsCollection productCards = $$("div.product-layout");
+    private final ElementsCollection productNames = $$("div.rm-module-title>a");
+    private final ElementsCollection productPrices = $$("span.rm-module-price");
     private final SelenideElement sort = $("#input-sort");
-    private final ElementsCollection addToWishlist = $$("button.wishlist");
+    private final ElementsCollection addToWishlistButtons = $$("button.wishlist");
     private final SelenideElement wishlistCounter = $("span.oct-fixed-bar-wishlist-quantity");
-    private final ElementsCollection quickView = $$("button.popup-view");
+    private final ElementsCollection quickViewButtons = $$("button.popup-view");
     private final SelenideElement quickViewTitle = $("#rm-quickview");
     private final SelenideElement loadMoreBtn = $("button.oct-load-more-button");
 
@@ -40,14 +40,14 @@ public class ProductSearchPage {
 
     @Step("Get Product names list")
     public List<String> getProductNamesList() {
-        return productName
+        return productNames
                 .shouldHave(sizeGreaterThan(0))
                 .texts();
     }
 
     @Step("Get the name text of product {productIndex}")
     public String getProductName(int productIndex) {
-        return productName
+        return productNames
                 .shouldHave(sizeGreaterThan(productIndex - 1))
                 .get(productIndex - 1)
                 .getText();
@@ -55,7 +55,7 @@ public class ProductSearchPage {
 
     @Step("Get Product prices list")
     public List<Integer> getProductsPrices() {
-        return productPrice
+        return productPrices
                 .shouldHave(sizeGreaterThan(0))
                 .texts()
                 .stream()
@@ -66,14 +66,12 @@ public class ProductSearchPage {
 
     @Step("Select {option} sorting option")
     public void selectSortOption(SortingOption option) {
-        sort
-                .shouldBe(clickable)
-                .selectOption(option.getSortingOption());
+        sort.selectOption(option.getSortingOption());
     }
 
     @Step("Add product {productIndex} to the Wishlist")
     public void addProductToWishlist(int productIndex) {
-        addToWishlist
+        addToWishlistButtons
                 .shouldHave(sizeGreaterThan(productIndex - 1))
                 .get(productIndex - 1)
                 .hover()
@@ -83,7 +81,6 @@ public class ProductSearchPage {
     @Step("Get the Wishlist counter value")
     public int getWishlistCounterValue() {
         return wishlistCounter
-                .shouldBe(visible)
                 .getText()
                 .transform(e -> Integer.parseInt(e));
     }
@@ -98,7 +95,7 @@ public class ProductSearchPage {
 
     @Step("Open the Quick view pop-up for product {productIndex}")
     public void openSelectedProductQuickView(int productIndex) {
-        quickView
+        quickViewButtons
                 .shouldHave(sizeGreaterThan(productIndex - 1))
                 .get(productIndex - 1)
                 .hover()
@@ -107,21 +104,19 @@ public class ProductSearchPage {
 
     @Step("Get the Quick view pop-up title text")
     public String getQuickViewTitle() {
-        return quickViewTitle
-                .should(visible)
-                .getText();
+        return quickViewTitle.getText();
     }
 
     @Step("Get the Quantity of visible products")
     public int getVisibleProductQuantity() {
-        return productCard
+        return productCards
                 .shouldHave(sizeGreaterThan(0))
                 .size();
     }
 
     @Step("Get the updated Quantity of visible products")
     public int getVisibleProductQuantity(int previousQuantity) {
-        return productCard
+        return productCards
                 .shouldHave(sizeGreaterThan(previousQuantity))
                 .size();
     }
@@ -129,15 +124,13 @@ public class ProductSearchPage {
     @Step("Click the Load more products button")
     public void loadMoreProducts() {
         loadMoreBtn
-                .shouldBe(visible)
                 .scrollIntoCenter()
-                .shouldBe(clickable)
                 .click();
     }
 
     @Step("Open the Product detail page for product {productIndex}")
     public void openSelectedProductDetailPage(int productIndex) {
-        productName
+        productNames
                 .shouldHave(sizeGreaterThan(productIndex - 1))
                 .get(productIndex - 1)
                 .scrollIntoCenter()
