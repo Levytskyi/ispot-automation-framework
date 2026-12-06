@@ -10,7 +10,7 @@ import pages.ProductSearchPage;
 public class LoadMoreProductsTest extends BaseTest {
 
     @Test
-    @Link(name = "TC-SRCH-001", url = "https://github.com/Levytskyi/ispot-automation-framework/blob/main/docs/test-cases/product.md#tc-srch-001")
+    @Link(name = "TC-SRCH-001", url = "https://github.com/Levytskyi/ispot-automation-framework/blob/main/docs/test-cases/search.md#tc-srch-001")
     @Feature("Search Page")
     @Description("Verify that the Load more products button loads additional products")
     @Severity(SeverityLevel.MINOR)

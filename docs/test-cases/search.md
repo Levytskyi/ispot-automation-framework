@@ -45,11 +45,11 @@ ___
 - **Preconditions:** The User is on the Home Page and is not logged in
 - **Test Data:** Product to search: "EcoFlow"
 
-| Steps | Actions                                               | Expected result                                                                 |
-|-------|-------------------------------------------------------|---------------------------------------------------------------------------------|
-| 1     | Enter the Product to search into the Search field     | The Search field contains the Product to search                                 |
-| 2     | Click the Search button                               | The Product search page is open with results according to the Product to search |
-| 3     | Click the Quck view button on the second product card | The Quick view modal is open and the title contains the selected product name   |
+| Steps | Actions                                                | Expected result                                                                 |
+|-------|--------------------------------------------------------|---------------------------------------------------------------------------------|
+| 1     | Enter the Product to search into the Search field      | The Search field contains the Product to search                                 |
+| 2     | Click the Search button                                | The Product search page is open with results according to the Product to search |
+| 3     | Click the Quick view button on the second product card | The Quick view modal is open and the title contains the selected product name   |
 
 - **Automated:** [QuickViewTest.java](../../src/test/java/tests/search/QuickViewTest.java)
 

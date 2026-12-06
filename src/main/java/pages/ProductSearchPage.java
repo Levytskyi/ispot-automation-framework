@@ -1,5 +1,7 @@
 package pages;
 
+import com.codeborne.selenide.ElementsCollection;
+import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
 import java.util.List;
@@ -9,27 +11,15 @@ import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 
 public class ProductSearchPage {
-    private enum Selector {
-        PRODUCT_CARD("div.product-layout"),
-        PRODUCT_NAME("div.rm-module-title>a"),
-        PRODUCT_PRICE("span.rm-module-price"),
-        SORT("#input-sort"),
-        ADD_TO_WISHLIST("button.wishlist"),
-        WISHLIST_COUNTER("span.oct-fixed-bar-wishlist-quantity"),
-        QUICK_VIEW("button.popup-view"),
-        QUICK_VIEW_TITLE("#rm-quickview"),
-        LOAD_MORE("button.oct-load-more-button");
-
-        private final String selector;
-
-        Selector(String selector) {
-            this.selector = selector;
-        }
-
-        public String getSelector() {
-            return selector;
-        }
-    }
+    private final ElementsCollection productCards = $$("div.product-layout");
+    private final ElementsCollection productNames = $$("div.rm-module-title>a");
+    private final ElementsCollection productPrices = $$("span.rm-module-price");
+    private final SelenideElement sort = $("#input-sort");
+    private final ElementsCollection addToWishlistButtons = $$("button.wishlist");
+    private final SelenideElement wishlistCounter = $("span.oct-fixed-bar-wishlist-quantity");
+    private final ElementsCollection quickViewButtons = $$("button.popup-view");
+    private final SelenideElement quickViewTitle = $("#rm-quickview");
+    private final SelenideElement loadMoreBtn = $("button.oct-load-more-button");
 
     public enum SortingOption {
         CHEAPER_FIRST("Бюджетні спочатку"),
@@ -50,14 +40,14 @@ public class ProductSearchPage {
 
     @Step("Get Product names list")
     public List<String> getProductNamesList() {
-        return $$(Selector.PRODUCT_NAME.getSelector())
+        return productNames
                 .shouldHave(sizeGreaterThan(0))
                 .texts();
     }
 
     @Step("Get the name text of product {productIndex}")
     public String getProductName(int productIndex) {
-        return $$(Selector.PRODUCT_NAME.getSelector())
+        return productNames
                 .shouldHave(sizeGreaterThan(productIndex - 1))
                 .get(productIndex - 1)
                 .getText();
@@ -65,7 +55,7 @@ public class ProductSearchPage {
 
     @Step("Get Product prices list")
     public List<Integer> getProductsPrices() {
-        return $$(Selector.PRODUCT_PRICE.getSelector())
+        return productPrices
                 .shouldHave(sizeGreaterThan(0))
                 .texts()
                 .stream()
@@ -76,14 +66,12 @@ public class ProductSearchPage {
 
     @Step("Select {option} sorting option")
     public void selectSortOption(SortingOption option) {
-        $(Selector.SORT.getSelector())
-                .shouldBe(clickable)
-                .selectOption(option.getSortingOption());
+        sort.selectOption(option.getSortingOption());
     }
 
     @Step("Add product {productIndex} to the Wishlist")
     public void addProductToWishlist(int productIndex) {
-        $$(Selector.ADD_TO_WISHLIST.getSelector())
+        addToWishlistButtons
                 .shouldHave(sizeGreaterThan(productIndex - 1))
                 .get(productIndex - 1)
                 .hover()
@@ -92,15 +80,14 @@ public class ProductSearchPage {
 
     @Step("Get the Wishlist counter value")
     public int getWishlistCounterValue() {
-        return $(Selector.WISHLIST_COUNTER.getSelector())
-                .shouldBe(visible)
+        return wishlistCounter
                 .getText()
                 .transform(e -> Integer.parseInt(e));
     }
 
     @Step("Get the updated Wishlist counter value")
     public int getWishlistCounterValue(int previousValue) {
-        return $(Selector.WISHLIST_COUNTER.getSelector())
+        return wishlistCounter
                 .shouldNotHave(exactText(String.valueOf(previousValue)))
                 .getText()
                 .transform(e -> Integer.parseInt(e));
@@ -108,7 +95,7 @@ public class ProductSearchPage {
 
     @Step("Open the Quick view pop-up for product {productIndex}")
     public void openSelectedProductQuickView(int productIndex) {
-        $$(Selector.QUICK_VIEW.getSelector())
+        quickViewButtons
                 .shouldHave(sizeGreaterThan(productIndex - 1))
                 .get(productIndex - 1)
                 .hover()
@@ -117,37 +104,35 @@ public class ProductSearchPage {
 
     @Step("Get the Quick view pop-up title text")
     public String getQuickViewTitle() {
-        return $(Selector.QUICK_VIEW_TITLE.getSelector())
-                .should(visible)
+        return quickViewTitle
+                .shouldBe(visible)
                 .getText();
     }
 
     @Step("Get the Quantity of visible products")
     public int getVisibleProductQuantity() {
-        return $$(Selector.PRODUCT_CARD.getSelector())
+        return productCards
                 .shouldHave(sizeGreaterThan(0))
                 .size();
     }
 
     @Step("Get the updated Quantity of visible products")
     public int getVisibleProductQuantity(int previousQuantity) {
-        return $$(Selector.PRODUCT_CARD.getSelector())
+        return productCards
                 .shouldHave(sizeGreaterThan(previousQuantity))
                 .size();
     }
 
     @Step("Click the Load more products button")
     public void loadMoreProducts() {
-        $(Selector.LOAD_MORE.getSelector())
-                .shouldBe(visible)
+        loadMoreBtn
                 .scrollIntoCenter()
-                .shouldBe(clickable)
                 .click();
     }
 
     @Step("Open the Product detail page for product {productIndex}")
     public void openSelectedProductDetailPage(int productIndex) {
-        $$(Selector.PRODUCT_NAME.getSelector())
+        productNames
                 .shouldHave(sizeGreaterThan(productIndex - 1))
                 .get(productIndex - 1)
                 .scrollIntoCenter()

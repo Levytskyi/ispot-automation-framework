@@ -7,12 +7,12 @@ import org.testng.annotations.Test;
 import pages.HomePage;
 import pages.RegistrationPage;
 
-import static pages.RegistrationPage.Selector.*;
+import static pages.RegistrationPage.Field.*;
 
 public class PasswordStrengthIndicatorTest extends BaseTest {
 
     @Test
-    @Link(name = "TC-REG-003", url = "https://github.com/Levytskyi/ispot-automation-framework/blob/main/docs/test-cases/product.md#tc-reg-003")
+    @Link(name = "TC-REG-003", url = "https://github.com/Levytskyi/ispot-automation-framework/blob/main/docs/test-cases/registration.md#tc-reg-003")
     @Feature("Registration Page")
     @Description("Verify that the password strength indicator changes according to the password complexity")
     @Severity(SeverityLevel.MINOR)
@@ -36,8 +36,8 @@ public class PasswordStrengthIndicatorTest extends BaseTest {
 
         registrationPage.setFieldValue(PASSWORD, weakPassword);
 
-        Assert.assertTrue(registrationPage.getElementAttributeValue(
-                                PASSWORD_STRENGTH_INDICATOR, attributeToFind)
+        Assert.assertTrue(registrationPage
+                        .getPasswordStrengthIndicatorAttribute(attributeToFind)
                         .contains(weakPasswordColor),
                 "The password indicator didn't turn red");
 
@@ -45,7 +45,7 @@ public class PasswordStrengthIndicatorTest extends BaseTest {
 
         Assert.assertTrue(
                 registrationPage
-                        .getElementAttributeValue(PASSWORD_STRENGTH_INDICATOR, attributeToFind)
+                        .getPasswordStrengthIndicatorAttribute(attributeToFind)
                         .contains(mediumPasswordColor),
                 "The password indicator didn't turn orange");
 
@@ -53,7 +53,7 @@ public class PasswordStrengthIndicatorTest extends BaseTest {
 
         Assert.assertTrue(
                 registrationPage
-                        .getElementAttributeValue(PASSWORD_STRENGTH_INDICATOR, attributeToFind)
+                        .getPasswordStrengthIndicatorAttribute(attributeToFind)
                         .contains(strongPasswordColor),
                 "The password indicator didn't turn green");
     }

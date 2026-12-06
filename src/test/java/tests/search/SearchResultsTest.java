@@ -12,7 +12,7 @@ import java.util.List;
 public class SearchResultsTest extends BaseTest {
 
     @Test
-    @Link(name = "TC-SRCH-004", url = "https://github.com/Levytskyi/ispot-automation-framework/blob/main/docs/test-cases/product.md#tc-srch-004")
+    @Link(name = "TC-SRCH-004", url = "https://github.com/Levytskyi/ispot-automation-framework/blob/main/docs/test-cases/search.md#tc-srch-004")
     @Feature("Search Page")
     @Description("Verify that the Search results contain the Product to search in their names")
     @Severity(SeverityLevel.CRITICAL)

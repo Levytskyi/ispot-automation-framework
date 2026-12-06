@@ -10,7 +10,7 @@ import pages.RegistrationPage;
 public class RegistrationAgreementCheckboxTest extends BaseTest {
 
     @Test
-    @Link(name = "TC-REG-004", url = "https://github.com/Levytskyi/ispot-automation-framework/blob/main/docs/test-cases/product.md#tc-reg-004")
+    @Link(name = "TC-REG-004", url = "https://github.com/Levytskyi/ispot-automation-framework/blob/main/docs/test-cases/registration.md#tc-reg-004")
     @Feature("Registration Page")
     @Description("Verify that the Registration agreement checkbox can be checked")
     @Severity(SeverityLevel.NORMAL)

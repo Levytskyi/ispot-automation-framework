@@ -12,7 +12,7 @@ ___
 - **Language:** Java 17
 - **UI Automation:** Selenide
 - **Test Framework:** TestNG
-- **Report Generation:** Allure Report 3
+- **Report Generation:** Allure Report
 - **Build Tool:** Maven
 
 ___  
